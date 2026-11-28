@@ -10766,6 +10766,25 @@ entries:
     version: 0.0.1
   mailu:
   - apiVersion: v2
+    created: "2026-11-28T17:37:03.066053673Z"
+    dependencies:
+    - alias: mailu
+      name: mailu
+      repository: https://mailu.github.io/helm-charts/
+      version: 2.8.0
+    - name: common
+      repository: oci://registry-1.docker.io/bitnamicharts
+      tags:
+      - bitnami-common
+      version: 2.x.x
+    description: This chart installs the Mailu mail system on kubernetes
+    digest: 121e3170ac0c52a93f5296cb3a0998f4fc2477bae258a77ff82a5284236e283b
+    name: mailu
+    type: application
+    urls:
+    - https://github.com/StopDenBus/helm-charts/releases/download/mailu-0.0.45/mailu-0.0.45.tgz
+    version: 0.0.45
+  - apiVersion: v2
     created: "2026-11-28T01:54:24.898554748Z"
     dependencies:
     - alias: mailu
@@ -14522,4 +14541,4 @@ entries:
     urls:
     - https://github.com/StopDenBus/helm-charts/releases/download/wishlist-frontend-0.0.1/wishlist-frontend-0.0.1.tgz
     version: 0.0.1
-generated: "2026-11-28T01:54:25.08003388Z"
+generated: "2026-11-28T17:37:03.067503355Z"
