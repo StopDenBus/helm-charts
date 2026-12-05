@@ -3,6 +3,16 @@ entries:
   applications:
   - apiVersion: v2
     appVersion: 0.0.1
+    created: "2026-12-05T11:26:55.200415279Z"
+    description: A Helm chart for ArgoCD applications
+    digest: abc2c1a7074ec26427ae35d9e6c8e93a6050d89ed9e948ad098aeb1cfc236119
+    name: applications
+    type: application
+    urls:
+    - https://github.com/StopDenBus/helm-charts/releases/download/applications-0.0.150/applications-0.0.150.tgz
+    version: 0.0.150
+  - apiVersion: v2
+    appVersion: 0.0.1
     created: "2026-11-21T14:02:21.821483192Z"
     description: A Helm chart for ArgoCD applications
     digest: 1d98319e3cf8068b3f7f70d4a20625820b030044f4690a5618a22e752b61b1e4
@@ -7711,6 +7721,16 @@ entries:
     urls:
     - https://github.com/StopDenBus/helm-charts/releases/download/grafana-0.0.1/grafana-0.0.1.tgz
     version: 0.0.1
+  infra:
+  - apiVersion: v2
+    created: "2026-12-05T11:26:55.399740596Z"
+    description: This chart provides cluster wide infrastructure resources like PriorityClasses
+    digest: 5bbfb9409572b72d3a09833396fa19842429331b885d0b019f01247e66bb9c5b
+    name: infra
+    type: application
+    urls:
+    - https://github.com/StopDenBus/helm-charts/releases/download/infra-0.0.1/infra-0.0.1.tgz
+    version: 0.0.1
   ingress-nginx:
   - apiVersion: v2
     appVersion: 4.10.0
@@ -14196,6 +14216,25 @@ entries:
       licenses: Apache-2.0
     apiVersion: v2
     appVersion: 0.0.1
+    created: "2026-12-05T11:26:55.67802162Z"
+    dependencies:
+    - alias: samba
+      name: samba
+      repository: oci://codeberg.org/malefitz
+      version: 0.0.27
+    description: Samba is the standard Windows interoperability suite of programs
+      for Linux and Unix.
+    digest: a883b1d07f0c803cfcb5e8aa2515178562af956aa66fa9e907a2ad64ed544615
+    name: samba
+    type: application
+    urls:
+    - https://github.com/StopDenBus/helm-charts/releases/download/samba-0.1.13/samba-0.1.13.tgz
+    version: 0.1.13
+  - annotations:
+      category: Infrastructure
+      licenses: Apache-2.0
+    apiVersion: v2
+    appVersion: 0.0.1
     created: "2026-11-29T01:52:21.086660944Z"
     dependencies:
     - alias: samba
@@ -14659,4 +14698,4 @@ entries:
     urls:
     - https://github.com/StopDenBus/helm-charts/releases/download/wishlist-frontend-0.0.1/wishlist-frontend-0.0.1.tgz
     version: 0.0.1
-generated: "2026-12-05T03:32:42.18534426Z"
+generated: "2026-12-05T11:26:55.679765203Z"
