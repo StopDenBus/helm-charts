@@ -69,6 +69,15 @@ applications:
         prune: true
       syncOptions:
         - CreateNamespace=true
+  infra:
+    chart: infra
+    helm:
+      releaseName: infra
+    project: cluster-bootstrap
+    syncPolicy:
+      automated:
+        selfHeal: true
+        prune: true
   istio:
     enabled: false
     chart: istio
