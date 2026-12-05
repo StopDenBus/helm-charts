@@ -1,0 +1,15 @@
+{{- range $name, $properties := .Values.priorityClasses }}
+---
+apiVersion: scheduling.k8s.io/v1
+kind: PriorityClass
+metadata:
+  name: {{ $name }}
+value: {{ $properties.value | int64 }}
+globalDefault: {{ $properties.globalDefault | default false }}
+{{- if $properties.preemptionPolicy }}
+preemptionPolicy: {{ $properties.preemptionPolicy }}
+{{- end }}
+{{- if $properties.description }}
+description: {{ $properties.description | quote }}
+{{- end }}
+{{- end }}

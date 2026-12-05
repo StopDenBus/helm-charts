@@ -1,5 +1,6 @@
 samba:
   samba:
+    priorityClassName: platform-high
     image:
       registry: docker.io
       repository: malefitz01/samba

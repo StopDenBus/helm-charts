@@ -1,0 +1,25 @@
+# PriorityClasses (cluster wide, user defined values must be <= 1000000000)
+# Keys are used as the name of the PriorityClass.
+priorityClasses:
+  # Core components the cluster depends on (CNI, storage, DNS, load balancer, secrets)
+  infra-critical:
+    value: 1000000
+    description: Critical cluster infrastructure (storage, load balancer, DNS, secrets).
+  # Platform services required by workloads (ingress, gateway, monitoring, databases)
+  platform-high:
+    value: 100000
+    description: Platform services like ingress, gateway, monitoring and databases.
+  # Important user facing applications
+  application-high:
+    value: 10000
+    description: Important user facing applications.
+  # Default for all pods without an explicit priorityClassName
+  application-normal:
+    value: 1000
+    globalDefault: true
+    description: Default priority for regular applications.
+  # Jobs and workloads that may be evicted first and must not evict others
+  batch-low:
+    value: 100
+    preemptionPolicy: Never
+    description: Low priority batch jobs, will not preempt other pods.
