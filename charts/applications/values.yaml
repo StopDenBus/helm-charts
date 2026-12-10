@@ -23,9 +23,9 @@ applications:
       syncOptions:
         - CreateNamespace=true
   dnstool:
-    path: charts/dnstool
-    repoURL: git@github.com:StopDenBus/helm-charts.git
-    targetRevision: HEAD
+    chart: dnstool
+    helm:
+      releaseName: dnstool
     namespace: dnstool
     project: default
     syncPolicy:
