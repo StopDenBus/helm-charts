@@ -5381,6 +5381,23 @@ entries:
       category: Infrastructure
     apiVersion: v2
     appVersion: 0.0.1
+    created: "2026-12-10T14:27:08.752584953Z"
+    dependencies:
+    - name: dnstool
+      repository: oci://codeberg.org/malefitz
+      version: 1.1.4
+    description: Keeps the DNS A record at opteam.ax pointed at the current public
+      IP.
+    digest: 6d8cb0e76e3ecd6adeb313f54c046babbf99b7840fd3653bc7e4c125d7c94957
+    name: dnstool
+    type: application
+    urls:
+    - https://github.com/StopDenBus/helm-charts/releases/download/dnstool-0.1.5/dnstool-0.1.5.tgz
+    version: 0.1.5
+  - annotations:
+      category: Infrastructure
+    apiVersion: v2
+    appVersion: 0.0.1
     created: "2026-11-03T00:47:31.99171229Z"
     dependencies:
     - name: dnstool
@@ -14730,4 +14747,4 @@ entries:
     urls:
     - https://github.com/StopDenBus/helm-charts/releases/download/wishlist-frontend-0.0.1/wishlist-frontend-0.0.1.tgz
     version: 0.0.1
-generated: "2026-12-05T11:47:06.204364279Z"
+generated: "2026-12-10T14:27:08.754578148Z"
