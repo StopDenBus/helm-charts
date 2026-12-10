@@ -1,0 +1,46 @@
+name: Lint Charts
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Configure dhi helm registry
+        env:
+          DHI_TOKEN: ${{ secrets.DHI_TOKEN }}
+        run: |
+          if [ -n "$DHI_TOKEN" ]; then
+            echo "$DHI_TOKEN" | helm registry login dhi.io -u malefitz01 --password-stdin
+          fi
+
+      - name: Lint and template changed charts
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          charts=$(git diff --name-only "origin/${BASE_REF}...HEAD" -- charts | cut -d/ -f2 | sort -u)
+          failed=0
+          for name in $charts; do
+            chart="charts/${name}"
+            [ -f "${chart}/Chart.yaml" ] || continue
+            echo "::group::${name}"
+            for repo in $(grep -E '^\s+repository:' "${chart}/Chart.yaml" | awk '{print $2}' | grep '^https\?://' | sort -u); do
+              helm repo add "repo-$(echo "$repo" | md5sum | cut -c1-8)" "$repo" > /dev/null
+            done
+            helm repo update > /dev/null
+            if ! { helm dependency update "$chart" && helm lint "$chart" && helm template "$name" "$chart" > /dev/null; }; then
+              echo "::error::Chart ${name} failed"
+              failed=1
+            fi
+            echo "::endgroup::"
+          done
+          exit $failed
