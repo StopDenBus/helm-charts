@@ -3,6 +3,16 @@ entries:
   applications:
   - apiVersion: v2
     appVersion: 0.0.1
+    created: "2026-12-10T14:27:30.999246022Z"
+    description: A Helm chart for ArgoCD applications
+    digest: b2fafa85239182234aab674fc395477112d451c9a2ee8e67b2456725fbc684ce
+    name: applications
+    type: application
+    urls:
+    - https://github.com/StopDenBus/helm-charts/releases/download/applications-0.0.151/applications-0.0.151.tgz
+    version: 0.0.151
+  - apiVersion: v2
+    appVersion: 0.0.1
     created: "2026-12-05T11:26:55.200415279Z"
     description: A Helm chart for ArgoCD applications
     digest: abc2c1a7074ec26427ae35d9e6c8e93a6050d89ed9e948ad098aeb1cfc236119
@@ -14747,4 +14757,4 @@ entries:
     urls:
     - https://github.com/StopDenBus/helm-charts/releases/download/wishlist-frontend-0.0.1/wishlist-frontend-0.0.1.tgz
     version: 0.0.1
-generated: "2026-12-10T14:27:08.754578148Z"
+generated: "2026-12-10T14:27:31.001949554Z"
