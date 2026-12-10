@@ -33,10 +33,14 @@ jobs:
             chart="charts/${name}"
             [ -f "${chart}/Chart.yaml" ] || continue
             echo "::group::${name}"
+            added=0
             for repo in $(grep -E '^\s+repository:' "${chart}/Chart.yaml" | awk '{print $2}' | grep '^https\?://' | sort -u); do
               helm repo add "repo-$(echo "$repo" | md5sum | cut -c1-8)" "$repo" > /dev/null
+              added=1
             done
-            helm repo update > /dev/null
+            if [ "$added" = 1 ]; then
+              helm repo update > /dev/null
+            fi
             if ! { helm dependency update "$chart" && helm lint "$chart" && helm template "$name" "$chart" > /dev/null; }; then
               echo "::error::Chart ${name} failed"
               failed=1
