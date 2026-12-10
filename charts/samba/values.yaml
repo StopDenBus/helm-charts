@@ -4,6 +4,6 @@ samba:
     image:
       registry: docker.io
       repository: malefitz01/samba
-      tag: 26.11.29
+      tag: 26.12.06
       pullSecrets:
         - name: dhi-secret
