@@ -6690,6 +6690,21 @@ entries:
   grafana:
   - apiVersion: v2
     appVersion: 9.5.2
+    created: "2026-12-13T03:32:10.8873466Z"
+    dependencies:
+    - alias: grafana
+      name: grafana
+      repository: https://grafana.github.io/helm-charts
+      version: 10.5.15
+    description: The leading tool for querying and visualizing time series and metrics.
+    digest: 501007ef3c6ce57cec9b6aded014cb0cf329a3926ef49b4f7fb26335cefd440c
+    name: grafana
+    type: application
+    urls:
+    - https://github.com/StopDenBus/helm-charts/releases/download/grafana-0.0.79/grafana-0.0.79.tgz
+    version: 0.0.79
+  - apiVersion: v2
+    appVersion: 9.5.2
     created: "2026-11-21T15:16:12.747271081Z"
     dependencies:
     - alias: grafana
@@ -14959,4 +14974,4 @@ entries:
     urls:
     - https://github.com/StopDenBus/helm-charts/releases/download/wishlist-frontend-0.0.1/wishlist-frontend-0.0.1.tgz
     version: 0.0.1
-generated: "2026-12-12T11:04:48.679623703Z"
+generated: "2026-12-13T03:32:10.888904071Z"
