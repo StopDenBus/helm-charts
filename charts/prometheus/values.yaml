@@ -39,31 +39,31 @@ prometheus:
   alertmanager:
     enabled: false
   kube-state-metrics:
-    enabled: false
+    enabled: true
   prometheus-node-exporter:
-    enabled: false
+    enabled: true
   prometheus-pushgateway:
-    enabled: false
+    enabled: true
 
   scrapeConfigs:
     kubernetes-api-servers:
-      enabled: false
+      enabled: true
     kubernetes-nodes:
-      enabled: false
+      enabled: true
     kubernetes-nodes-cadvisor:
-      enabled: false
+      enabled: true
     kubernetes-service-endpoints:
-      enabled: false
+      enabled: true
     kubernetes-service-endpoints-slow:
-      enabled: false
+      enabled: true
     prometheus-pushgateway:
-      enabled: false
+      enabled: true
     kubernetes-services:
-      enabled: false
+      enabled: true
     kubernetes-pods:
-      enabled: false
+      enabled: true
     kubernetes-pods-slow:
-      enabled: false
+      enabled: true
 
   # Hosts that are scraped by prometheus (pull), e.g. grafana alloy on a debian host:
   #   - targets: ["stoppi.gusek.info:12345"]
