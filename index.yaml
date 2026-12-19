@@ -6151,6 +6151,21 @@ entries:
   external-secrets:
   - apiVersion: v2
     appVersion: 0.9.10
+    created: "2026-12-19T18:55:50.905021923Z"
+    dependencies:
+    - alias: external-secrets
+      name: external-secrets
+      repository: https://charts.external-secrets.io
+      version: 3.0.0
+    description: External secret management for Kubernetes
+    digest: d829213d4fa3c7576a7d9be2fdc5d94b17f0c542cc99c0d6ee40ab3af4fd51c3
+    name: external-secrets
+    type: application
+    urls:
+    - https://github.com/StopDenBus/helm-charts/releases/download/external-secrets-0.0.48/external-secrets-0.0.48.tgz
+    version: 0.0.48
+  - apiVersion: v2
+    appVersion: 0.9.10
     created: "2026-12-19T18:46:13.401746345Z"
     dependencies:
     - alias: external-secrets
@@ -15345,4 +15360,4 @@ entries:
     urls:
     - https://github.com/StopDenBus/helm-charts/releases/download/wishlist-frontend-0.0.1/wishlist-frontend-0.0.1.tgz
     version: 0.0.1
-generated: "2026-12-19T18:46:13.402758602Z"
+generated: "2026-12-19T18:55:50.906281336Z"
