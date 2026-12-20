@@ -33,7 +33,7 @@ mailu:
         username: "mailu"
     storageClass: "zfs"
 
-  mailuVersion: "2024.06.80"
+  mailuVersion: "2024.06.81"
 
   hostnames:
     - mailu.apps.gusek.info
