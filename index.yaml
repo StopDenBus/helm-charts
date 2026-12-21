@@ -15209,6 +15209,16 @@ entries:
   wishlist-backend:
   - apiVersion: v2
     appVersion: 0.0.1
+    created: "2026-12-21T03:27:43.300727468Z"
+    description: A Helm chart for Kubernetes
+    digest: 6d56c344ee447a54e843579f9cc5631385ccc767e7e3d3b988980171e8f80607
+    name: wishlist-backend
+    type: application
+    urls:
+    - https://github.com/StopDenBus/helm-charts/releases/download/wishlist-backend-0.0.16/wishlist-backend-0.0.16.tgz
+    version: 0.0.16
+  - apiVersion: v2
+    appVersion: 0.0.1
     created: "2026-12-19T02:39:43.018578911Z"
     description: A Helm chart for Kubernetes
     digest: 0e4e5674dc8a585abb9eddc9ea59e7cd6ec4377a28fa148cd71afdc00b488cc9
@@ -15428,4 +15438,4 @@ entries:
     urls:
     - https://github.com/StopDenBus/helm-charts/releases/download/wishlist-frontend-0.0.1/wishlist-frontend-0.0.1.tgz
     version: 0.0.1
-generated: "2026-12-20T15:09:55.952987694Z"
+generated: "2026-12-21T03:27:43.30328446Z"
