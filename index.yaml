@@ -14621,6 +14621,23 @@ entries:
   renovate:
   - apiVersion: v2
     appVersion: 0.0.1
+    created: "2026-12-24T02:27:15.875265493Z"
+    dependencies:
+    - name: common
+      repository: oci://registry-1.docker.io/bitnamicharts
+      tags:
+      - bitnami-common
+      version: 2.x.x
+    description: A Helm chart for Renovate. Automated dependency updates. Multi-platform
+      and multi-language.
+    digest: 2b426082b5a73f3aa9a070da8e9303b1279a7706a39a4744e099f481fb495747
+    name: renovate
+    type: application
+    urls:
+    - https://github.com/StopDenBus/helm-charts/releases/download/renovate-0.0.17/renovate-0.0.17.tgz
+    version: 0.0.17
+  - apiVersion: v2
+    appVersion: 0.0.1
     created: "2026-12-23T07:08:42.922213735Z"
     dependencies:
     - name: common
@@ -15577,4 +15594,4 @@ entries:
     urls:
     - https://github.com/StopDenBus/helm-charts/releases/download/wishlist-frontend-0.0.1/wishlist-frontend-0.0.1.tgz
     version: 0.0.1
-generated: "2026-12-24T02:27:07.649379777Z"
+generated: "2026-12-24T02:27:15.876153051Z"
