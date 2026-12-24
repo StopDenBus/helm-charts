@@ -10382,6 +10382,21 @@ entries:
   loki:
   - apiVersion: v2
     appVersion: v2.8.2
+    created: "2026-12-24T02:27:07.648464367Z"
+    dependencies:
+    - alias: loki
+      name: loki
+      repository: https://grafana.github.io/helm-charts
+      version: 7.8.0
+    description: 'Loki: like Prometheus, but for logs.'
+    digest: 59b1279c132b2fa9c947fc35e0a722396aee02a606facf8d44d22f467b773663
+    name: loki
+    type: application
+    urls:
+    - https://github.com/StopDenBus/helm-charts/releases/download/loki-0.0.53/loki-0.0.53.tgz
+    version: 0.0.53
+  - apiVersion: v2
+    appVersion: v2.8.2
     created: "2026-11-21T14:02:22.146829481Z"
     dependencies:
     - alias: loki
@@ -15562,4 +15577,4 @@ entries:
     urls:
     - https://github.com/StopDenBus/helm-charts/releases/download/wishlist-frontend-0.0.1/wishlist-frontend-0.0.1.tgz
     version: 0.0.1
-generated: "2026-12-23T07:08:42.92317762Z"
+generated: "2026-12-24T02:27:07.649379777Z"
