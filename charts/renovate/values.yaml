@@ -25,7 +25,7 @@ renovate:
   ## Sign commits with a PGP key (Vault: secrets/kubernetes/renovate, property git_private_key).
   ## The key must not be protected by a passphrase.
   signing:
-    enabled: false
+    enabled: true
   image:
     registry: docker.io
     repository: renovate/renovate
