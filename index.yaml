@@ -14981,6 +14981,25 @@ entries:
       licenses: Apache-2.0
     apiVersion: v2
     appVersion: 0.0.1
+    created: "2026-12-26T16:24:00.525859719Z"
+    dependencies:
+    - alias: samba
+      name: samba
+      repository: oci://codeberg.org/malefitz
+      version: 0.0.31
+    description: Samba is the standard Windows interoperability suite of programs
+      for Linux and Unix.
+    digest: d3ccfdfb62ba1933853ebf763d4d9c0553233f4cfca978cf11f0e0c5cb55d494
+    name: samba
+    type: application
+    urls:
+    - https://github.com/StopDenBus/helm-charts/releases/download/samba-0.1.19/samba-0.1.19.tgz
+    version: 0.1.19
+  - annotations:
+      category: Infrastructure
+      licenses: Apache-2.0
+    apiVersion: v2
+    appVersion: 0.0.1
     created: "2026-12-23T07:08:27.903265483Z"
     dependencies:
     - alias: samba
@@ -15678,4 +15697,4 @@ entries:
     urls:
     - https://github.com/StopDenBus/helm-charts/releases/download/wishlist-frontend-0.0.1/wishlist-frontend-0.0.1.tgz
     version: 0.0.1
-generated: "2026-12-26T04:00:14.192586243Z"
+generated: "2026-12-26T16:24:00.527703477Z"
