@@ -59,7 +59,7 @@ renovate:
     - name: RENOVATE_ENDPOINT
       value: 'https://codeberg.org'
     - name: RENOVATE_GIT_AUTHOR
-      value: 'Renovate Bot <bot@renovateapp.com>'
+      value: 'Renovate Bot <michael.gusek@gmail.com>'
     - name: RENOVATE_PLATFORM
       value: 'forgejo'
   ## @param renovate.extraEnvVarsCM Name of existing ConfigMap containing extra env vars for renovate containers
