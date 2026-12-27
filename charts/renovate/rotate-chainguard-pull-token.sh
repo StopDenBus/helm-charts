@@ -8,43 +8,43 @@
 # Vault: <VAULT_MOUNT>/<VAULT_PATH>, properties cgr_identity_id and cgr_token
 # Other properties of the secret stay untouched. The token is never printed or passed on a command line.
 
+# shellcheck disable=SC1091
+. "$HOME/bin/shflags"
+
+DEFINE_string 'parent' 'gusek' 'Chainguard-Organisation des Pull-Tokens' 'p'
+DEFINE_string 'name' 'renovate-cluster' 'Name des Pull-Tokens, aeltere Tokens mit diesem Namen werden geloescht' 'n'
+DEFINE_string 'ttl' '720h' 'Laufzeit, 720h ist das Maximum im Starter-Plan' 't'
+DEFINE_string 'mount' 'secrets' 'Vault-Mount' 'm'
+DEFINE_string 'path' 'kubernetes/renovate' 'Vault-Pfad' 'v'
+DEFINE_string 'image' 'python' 'Image der Organisation, mit dem das neue Token geprueft wird' 'i'
+DEFINE_boolean 'cleanup' true 'Aeltere Pull-Tokens mit gleichem Namen loeschen (--nocleanup zum Behalten)' 'c'
+DEFINE_boolean 'dry_run' false 'Nur anzeigen, nichts anlegen' 'd'
+
+FLAGS_HELP="USAGE: $0 [flags]
+
+Erzeugt einen neuen Chainguard-Pull-Token und schreibt ihn nach Vault.
+Voraussetzungen: chainctl (angemeldet), vault (VAULT_ADDR, VAULT_TOKEN), jq, curl."
+
+FLAGS "$@" || exit 1
+eval set -- "${FLAGS_ARGV}"
+if [ "$#" -gt 0 ]; then
+    echo "Unerwartete Argumente: $*" >&2
+    flags_help >&2
+    exit 1
+fi
+
 set -euo pipefail
 
-CHAINGUARD_PARENT="${CHAINGUARD_PARENT:-gusek}"
-TOKEN_NAME="${TOKEN_NAME:-renovate-cluster}"
-TOKEN_TTL="${TOKEN_TTL:-720h}"
-VAULT_MOUNT="${VAULT_MOUNT:-secrets}"
-VAULT_PATH="${VAULT_PATH:-kubernetes/renovate}"
-VERIFY_IMAGE="${VERIFY_IMAGE:-python}"
-
+CHAINGUARD_PARENT="$FLAGS_parent"
+TOKEN_NAME="$FLAGS_name"
+TOKEN_TTL="$FLAGS_ttl"
+VAULT_MOUNT="$FLAGS_mount"
+VAULT_PATH="$FLAGS_path"
+VERIFY_IMAGE="$FLAGS_image"
+CLEANUP=false
+[ "$FLAGS_cleanup" = "$FLAGS_TRUE" ] && CLEANUP=true
 DRY_RUN=false
-CLEANUP=true
-
-usage() {
-    cat <<USAGE
-Usage: $(basename "$0") [--dry-run] [--no-cleanup]
-
-  --dry-run     only show what would happen, create nothing
-  --no-cleanup  keep older pull tokens named '${TOKEN_NAME}'
-
-Environment (defaults in brackets):
-  CHAINGUARD_PARENT [${CHAINGUARD_PARENT}]  organization of the pull token
-  TOKEN_NAME        [${TOKEN_NAME}]  name of the pull token, older tokens with this name are deleted
-  TOKEN_TTL         [${TOKEN_TTL}]   lifetime, 720h is the maximum on the Starter plan
-  VAULT_MOUNT       [${VAULT_MOUNT}]
-  VAULT_PATH        [${VAULT_PATH}]
-  VERIFY_IMAGE      [${VERIFY_IMAGE}]  image of the organization used to verify the new token
-USAGE
-}
-
-for arg in "$@"; do
-    case "$arg" in
-        --dry-run) DRY_RUN=true ;;
-        --no-cleanup) CLEANUP=false ;;
-        -h|--help) usage; exit 0 ;;
-        *) echo "Unknown argument: $arg" >&2; usage >&2; exit 2 ;;
-    esac
-done
+[ "$FLAGS_dry_run" = "$FLAGS_TRUE" ] && DRY_RUN=true
 
 for cmd in chainctl vault jq curl; do
     command -v "$cmd" >/dev/null || { echo "Missing command: $cmd" >&2; exit 1; }

@@ -27,7 +27,7 @@ renovate:
   ## Pull tokens expire after 30 days, create a new one with rotate-chainguard-pull-token.sh.
   ## Enable only after the script has written the properties, the ExternalSecret fails without them.
   chainguard:
-    enabled: false
+    enabled: true
   ## Sign commits with a PGP key (Vault: secrets/kubernetes/renovate, property git_private_key).
   ## The key must not be protected by a passphrase.
   signing:
