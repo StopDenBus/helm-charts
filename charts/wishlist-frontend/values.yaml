@@ -8,10 +8,10 @@ config:
 replicaCount: 1
 
 image:
-  repository: ghcr.io/stopdenbus/wishlist-frontend/wishlist-frontend
+  repository: docker.io/malefitz01/wishlist-frontend
   pullPolicy: IfNotPresent
   # Overrides the image tag whose default is the chart appVersion.
-  tag: "v0.0.12"
+  tag: "v0.0.10"
 
 imagePullSecrets: []
 nameOverride: ""
