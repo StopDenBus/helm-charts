@@ -14427,6 +14427,21 @@ entries:
   prometheus:
   - apiVersion: v2
     appVersion: v3.16.0
+    created: "2026-12-28T21:37:11.484867934Z"
+    dependencies:
+    - alias: prometheus
+      name: prometheus
+      repository: https://prometheus-community.github.io/helm-charts
+      version: 31.3.4
+    description: Installs prometheus in kubernetes
+    digest: b0691210938474ef3cb99784c188136e1ac9906a86d8714b9f9c6176c0c4b40f
+    name: prometheus
+    type: application
+    urls:
+    - https://github.com/StopDenBus/helm-charts/releases/download/prometheus-0.0.10/prometheus-0.0.10.tgz
+    version: 0.0.10
+  - apiVersion: v2
+    appVersion: v3.16.0
     created: "2026-12-19T11:20:14.22652023Z"
     dependencies:
     - alias: prometheus
@@ -15933,4 +15948,4 @@ entries:
     urls:
     - https://github.com/StopDenBus/helm-charts/releases/download/wishlist-frontend-0.0.1/wishlist-frontend-0.0.1.tgz
     version: 0.0.1
-generated: "2026-12-28T21:36:54.022951347Z"
+generated: "2026-12-28T21:37:11.485734358Z"
