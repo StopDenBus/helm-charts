@@ -23,7 +23,7 @@ image:
   repository: docker.io/malefitz01/wishlist-backend
   pullPolicy: IfNotPresent
   # Overrides the image tag whose default is the chart appVersion.
-  tag: "v0.0.57"
+  tag: "v0.0.59"
 
 imagePullSecrets: []
 nameOverride: ""
