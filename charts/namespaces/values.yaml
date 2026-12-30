@@ -1,5 +1,6 @@
 namespaces:
   argocd: {}
+  cert-manager: {}
   dex: {}
   dnstool:
     docker_dhi_secret: true

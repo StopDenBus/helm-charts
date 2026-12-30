@@ -1,0 +1,20 @@
+{{- range $name, $path := .Values.clusterIssuers }}
+---
+apiVersion: cert-manager.io/v1
+kind: ClusterIssuer
+metadata:
+  name: {{ $name }}
+  annotations:
+    argocd.argoproj.io/sync-wave: "1"
+    argocd.argoproj.io/sync-options: SkipDryRunOnMissingResource=true
+spec:
+  vault:
+    server: {{ $.Values.vault.server }}
+    path: {{ $path }}
+    auth:
+      kubernetes:
+        mountPath: {{ $.Values.vault.mountPath }}
+        role: {{ $.Values.vault.role }}
+        serviceAccountRef:
+          name: {{ $.Values.vault.serviceAccount }}
+{{- end }}
