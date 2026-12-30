@@ -40,6 +40,12 @@ spec:
       containers:
         - name: {{ .Chart.Name }}
           env:
+            {{- if and .Values.gateway.enabled .Values.tls.enabled }}
+            - name: OIDC_ISSUER_URL
+              value: {{ .Values.gateway.oidc.issuer | quote }}
+            - name: OIDC_CLIENT_ID
+              value: {{ .Values.gateway.oidc.clientId | quote }}
+            {{- end }}
             {{- if .Values.tls.enabled }}
             - name: PORT
               value: {{ .Values.tls.port | quote }}
