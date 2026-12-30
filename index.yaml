@@ -4903,6 +4903,21 @@ entries:
   cert-manager:
   - apiVersion: v2
     appVersion: v1.21.4
+    created: "2026-12-30T13:52:42.801622194Z"
+    dependencies:
+    - alias: cert-manager
+      name: cert-manager
+      repository: https://charts.jetstack.io
+      version: v1.22.0
+    description: cert-manager with ClusterIssuers backed by the Vault PKI
+    digest: 631d4e049cc330ff00fda0926ac046027781c7f7b6aade334434939cd8c8f09a
+    name: cert-manager
+    type: application
+    urls:
+    - https://github.com/StopDenBus/helm-charts/releases/download/cert-manager-0.0.2/cert-manager-0.0.2.tgz
+    version: 0.0.2
+  - apiVersion: v2
+    appVersion: v1.21.4
     created: "2026-12-30T13:51:36.012434961Z"
     dependencies:
     - alias: cert-manager
@@ -16052,4 +16067,4 @@ entries:
     urls:
     - https://github.com/StopDenBus/helm-charts/releases/download/wishlist-frontend-0.0.1/wishlist-frontend-0.0.1.tgz
     version: 0.0.1
-generated: "2026-12-30T13:51:36.189652408Z"
+generated: "2026-12-30T13:52:42.802470215Z"
