@@ -19,7 +19,7 @@ config:
 
 # Mutual TLS: the API requires a client certificate signed by the Vault PKI
 tls:
-  enabled: false
+  enabled: true
   # cert-manager ClusterIssuer
   issuer: vault-wishlist-backend
   dnsNames:
@@ -37,7 +37,7 @@ image:
   repository: docker.io/malefitz01/wishlist-backend
   pullPolicy: IfNotPresent
   # Overrides the image tag whose default is the chart appVersion.
-  tag: "v0.0.61"
+  tag: "v0.1.0"
 
 imagePullSecrets: []
 nameOverride: ""
