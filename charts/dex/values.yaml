@@ -24,6 +24,23 @@ httproute:
       #         - name: X-Custom-Header
       #           value: custom-value
 
+# CORS is handled by the gateway because dex itself only allows the header Authorization
+# in preflight requests, but browsers also ask for Content-Type
+cors:
+  enabled: true
+  # Swagger UI of wishlist-backend calls the token endpoint from the browser
+  allowOrigins:
+    - https://wishlist-backend.apps.gusek.info
+  allowMethods:
+    - GET
+    - POST
+    - OPTIONS
+  allowHeaders:
+    - Authorization
+    - Content-Type
+    - Accept
+  maxAge: 3600
+
 dex:
   fullnameOverride: dex
   https:
@@ -39,9 +56,6 @@ dex:
     issuer: https://dex.apps.gusek.info/dex
     web:
       http: 0.0.0.0:5556
-      # Swagger UI of wishlist-backend calls the token endpoint from the browser
-      allowedOrigins:
-        - https://wishlist-backend.apps.gusek.info
     # See https://dexidp.io/docs/storage/ for more options
     storage:
       type: memory
