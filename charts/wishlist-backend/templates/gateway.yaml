@@ -1,0 +1,149 @@
+{{- if and .Values.gateway.enabled .Values.tls.enabled }}
+{{- $fullname := include "wishlist-backend.fullname" . }}
+{{- $serverName := first .Values.tls.dnsNames }}
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: {{ $fullname }}-gateway-client
+  labels:
+    {{- include "wishlist-backend.labels" . | nindent 4 }}
+spec:
+  secretName: {{ $fullname }}-gateway-client
+  commonName: {{ .Values.gateway.clientCertificate.commonName }}
+  duration: {{ .Values.gateway.clientCertificate.duration }}
+  renewBefore: {{ .Values.gateway.clientCertificate.renewBefore }}
+  privateKey:
+    algorithm: ECDSA
+    size: 256
+    rotationPolicy: Always
+  usages:
+    - client auth
+  issuerRef:
+    name: {{ .Values.gateway.clientCertificate.issuer }}
+    kind: ClusterIssuer
+---
+# the gateway presents its client certificate (mTLS) and verifies the backend with ca.crt of the secret
+apiVersion: gateway.kgateway.dev/v1alpha1
+kind: BackendConfigPolicy
+metadata:
+  name: {{ $fullname }}
+  labels:
+    {{- include "wishlist-backend.labels" . | nindent 4 }}
+spec:
+  targetRefs:
+    - group: ""
+      kind: Service
+      name: {{ $fullname }}
+  tls:
+    secretRef:
+      name: {{ $fullname }}-gateway-client
+    sni: {{ $serverName }}
+    verifySubjectAltNames:
+      - {{ $serverName }}
+---
+apiVersion: gateway.kgateway.dev/v1alpha1
+kind: Backend
+metadata:
+  name: {{ $fullname }}-dex
+  labels:
+    {{- include "wishlist-backend.labels" . | nindent 4 }}
+spec:
+  type: Static
+  static:
+    hosts:
+      - host: {{ .Values.gateway.oidc.jwksHost }}
+        port: {{ .Values.gateway.oidc.jwksPort }}
+---
+apiVersion: gateway.kgateway.dev/v1alpha1
+kind: GatewayExtension
+metadata:
+  name: {{ $fullname }}-jwt
+  labels:
+    {{- include "wishlist-backend.labels" . | nindent 4 }}
+spec:
+  jwt:
+    providers:
+      - name: dex
+        issuer: {{ .Values.gateway.oidc.issuer }}
+        audiences:
+          - {{ .Values.gateway.oidc.clientId }}
+        jwks:
+          remote:
+            url: {{ .Values.gateway.oidc.jwksUrl }}
+            backendRef:
+              group: gateway.kgateway.dev
+              kind: Backend
+              name: {{ $fullname }}-dex
+            cacheDuration: 10m
+---
+# Swagger UI and its login callback have to be reachable without a token
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: {{ $fullname }}-docs
+  labels:
+    {{- include "wishlist-backend.labels" . | nindent 4 }}
+spec:
+  parentRefs:
+    {{- toYaml .Values.gateway.parentRefs | nindent 4 }}
+  hostnames:
+    - {{ .Values.gateway.hostname }}
+  rules:
+    - matches:
+        - path:
+            type: Exact
+            value: /docs
+        - path:
+            type: Exact
+            value: /docs/oauth2-redirect
+        - path:
+            type: Exact
+            value: /openapi.json
+      backendRefs:
+        - name: {{ $fullname }}
+          port: {{ .Values.tls.port }}
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: {{ $fullname }}-api
+  labels:
+    {{- include "wishlist-backend.labels" . | nindent 4 }}
+  annotations:
+    link.argocd.argoproj.io/external-link: https://{{ .Values.gateway.hostname }}/docs
+spec:
+  parentRefs:
+    {{- toYaml .Values.gateway.parentRefs | nindent 4 }}
+  hostnames:
+    - {{ .Values.gateway.hostname }}
+  rules:
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /
+      backendRefs:
+        - name: {{ $fullname }}
+          port: {{ .Values.tls.port }}
+---
+apiVersion: gateway.kgateway.dev/v1alpha1
+kind: TrafficPolicy
+metadata:
+  name: {{ $fullname }}-api
+  labels:
+    {{- include "wishlist-backend.labels" . | nindent 4 }}
+spec:
+  targetRefs:
+    - group: gateway.networking.k8s.io
+      kind: HTTPRoute
+      name: {{ $fullname }}-api
+  jwtAuth:
+    extensionRef:
+      name: {{ $fullname }}-jwt
+  rbac:
+    action: Allow
+    policy:
+      matchExpressions:
+        {{- range .Values.gateway.allowedGroups }}
+        - {{ printf "'%s' in metadata.filter_metadata['envoy.filters.http.jwt_authn']['payload']['groups']" . | quote }}
+        {{- end }}
+{{- end }}

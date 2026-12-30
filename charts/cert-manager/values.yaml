@@ -17,3 +17,4 @@ vault:
 clusterIssuers:
   vault-wishlist-frontend: pki_wishlist/sign/wishlist-frontend
   vault-wishlist-backend: pki_wishlist/sign/wishlist-backend
+  vault-wishlist-gateway: pki_wishlist/sign/wishlist-gateway

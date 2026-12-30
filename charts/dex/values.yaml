@@ -39,6 +39,9 @@ dex:
     issuer: https://dex.apps.gusek.info/dex
     web:
       http: 0.0.0.0:5556
+      # Swagger UI of wishlist-backend calls the token endpoint from the browser
+      allowedOrigins:
+        - https://wishlist-backend.apps.gusek.info
     # See https://dexidp.io/docs/storage/ for more options
     storage:
       type: memory
@@ -61,6 +64,12 @@ dex:
         name: "Grafana"
         redirectURIs:
           - https://grafana.apps.gusek.info/login/generic_oauth     
+      - id: wishlist
+        name: "Wishlist"
+        # public client (authorization code flow with PKCE, device flow), no secret
+        public: true
+        redirectURIs:
+          - https://wishlist-backend.apps.gusek.info/docs/oauth2-redirect
       - id: vault
         secretEnv: vault-client-secret
         name: "Vault"
