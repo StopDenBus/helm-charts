@@ -1,0 +1,23 @@
+{{- if .Values.tls.enabled }}
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: {{ include "wishlist-backend.fullname" . }}-tls
+  labels:
+    {{- include "wishlist-backend.labels" . | nindent 4 }}
+spec:
+  secretName: {{ include "wishlist-backend.fullname" . }}-tls
+  dnsNames:
+    {{- toYaml .Values.tls.dnsNames | nindent 4 }}
+  duration: {{ .Values.tls.duration }}
+  renewBefore: {{ .Values.tls.renewBefore }}
+  privateKey:
+    algorithm: ECDSA
+    size: 256
+    rotationPolicy: Always
+  usages:
+    - server auth
+  issuerRef:
+    name: {{ .Values.tls.issuer }}
+    kind: ClusterIssuer
+{{- end }}

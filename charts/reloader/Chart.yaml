@@ -1,0 +1,11 @@
+apiVersion: v2
+name: reloader
+description: Restarts workloads when their ConfigMaps or Secrets change
+type: application
+version: 0.0.1
+appVersion: "v1.4.25"
+dependencies:
+  - name: reloader
+    version: 2.2.21
+    repository: https://stakater.github.io/stakater-charts
+    alias: reloader

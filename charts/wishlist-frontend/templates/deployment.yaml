@@ -27,6 +27,12 @@ spec:
       serviceAccountName: {{ include "wishlist-frontend.serviceAccountName" . }}
       securityContext:
         {{- toYaml .Values.podSecurityContext | nindent 8 }}
+      {{- if .Values.tls.enabled }}
+      volumes:
+        - name: backend-tls
+          secret:
+            secretName: {{ include "wishlist-frontend.fullname" . }}-backend-tls
+      {{- end }}
       containers:
         - name: {{ .Chart.Name }}
           env:
@@ -35,10 +41,24 @@ spec:
                 configMapKeyRef:
                   name: {{ include "wishlist-frontend.fullname" . }}
                   key: backendURL
+            {{- if .Values.tls.enabled }}
+            - name: BACKEND_TLS_CERT_FILE
+              value: /tls/tls.crt
+            - name: BACKEND_TLS_KEY_FILE
+              value: /tls/tls.key
+            - name: BACKEND_TLS_CA_FILE
+              value: /tls/ca.crt
+            {{- end }}
           securityContext:
             {{- toYaml .Values.securityContext | nindent 12 }}
           image: "{{ .Values.image.repository }}:{{ .Values.image.tag | default .Chart.AppVersion }}"
           imagePullPolicy: {{ .Values.image.pullPolicy }}
+          {{- if .Values.tls.enabled }}
+          volumeMounts:
+            - name: backend-tls
+              mountPath: /tls
+              readOnly: true
+          {{- end }}
           ports:
             - name: http
               containerPort: 8080

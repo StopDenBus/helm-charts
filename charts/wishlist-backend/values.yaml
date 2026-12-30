@@ -17,6 +17,20 @@ config:
     # existingSecret: mySecret
     # existingSecretKey: database-password
 
+# Mutual TLS: the API requires a client certificate signed by the Vault PKI
+tls:
+  enabled: false
+  # cert-manager ClusterIssuer
+  issuer: vault-wishlist-backend
+  dnsNames:
+    - wishlist-backend.wishlist.svc.cluster.local
+    - wishlist-backend.apps.gusek.info
+  duration: 720h
+  renewBefore: 240h
+  port: 8443
+  # plain HTTP port that only serves /readiness for the probes of the kubelet
+  healthPort: 8081
+
 replicaCount: 1
 
 image:

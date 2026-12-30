@@ -283,6 +283,18 @@ applications:
         prune: true
       syncOptions:
         - CreateNamespace=true
+  reloader:
+    chart: reloader
+    helm:
+      releaseName: reloader
+    namespace: reloader
+    project: default
+    syncPolicy:
+      automated:
+        selfHeal: true
+        prune: true
+      syncOptions:
+        - CreateNamespace=true
   renovate:
     chart: renovate
     helm:

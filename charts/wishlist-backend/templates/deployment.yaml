@@ -4,6 +4,10 @@ metadata:
   name: {{ include "wishlist-backend.fullname" . }}
   labels:
     {{- include "wishlist-backend.labels" . | nindent 4 }}
+  {{- if .Values.tls.enabled }}
+  annotations:
+    secret.reloader.stakater.com/reload: {{ include "wishlist-backend.fullname" . }}-tls
+  {{- end }}
 spec:
   {{- if not .Values.autoscaling.enabled }}
   replicas: {{ .Values.replicaCount }}
@@ -27,9 +31,27 @@ spec:
       serviceAccountName: {{ include "wishlist-backend.serviceAccountName" . }}
       securityContext:
         {{- toYaml .Values.podSecurityContext | nindent 8 }}
+      {{- if .Values.tls.enabled }}
+      volumes:
+        - name: tls
+          secret:
+            secretName: {{ include "wishlist-backend.fullname" . }}-tls
+      {{- end }}
       containers:
         - name: {{ .Chart.Name }}
           env:
+            {{- if .Values.tls.enabled }}
+            - name: PORT
+              value: {{ .Values.tls.port | quote }}
+            - name: HEALTH_PORT
+              value: {{ .Values.tls.healthPort | quote }}
+            - name: TLS_CERT_FILE
+              value: /tls/tls.crt
+            - name: TLS_KEY_FILE
+              value: /tls/tls.key
+            - name: TLS_CA_FILE
+              value: /tls/ca.crt
+            {{- end }}
             - name: DATABASE_HOST
               valueFrom:
                 configMapKeyRef:
@@ -64,6 +86,27 @@ spec:
             {{- toYaml .Values.securityContext | nindent 12 }}
           image: "{{ .Values.image.repository }}:{{ .Values.image.tag | default .Chart.AppVersion }}"
           imagePullPolicy: {{ .Values.image.pullPolicy }}
+          {{- if .Values.tls.enabled }}
+          volumeMounts:
+            - name: tls
+              mountPath: /tls
+              readOnly: true
+          ports:
+            - name: https
+              containerPort: {{ .Values.tls.port }}
+              protocol: TCP
+            - name: health
+              containerPort: {{ .Values.tls.healthPort }}
+              protocol: TCP
+          livenessProbe:
+            httpGet:
+              path: /readiness
+              port: health
+          readinessProbe:
+            httpGet:
+              path: /readiness
+              port: health
+          {{- else }}
           ports:
             - name: http
               containerPort: 8000
@@ -76,6 +119,7 @@ spec:
             httpGet:
               path: /readiness
               port: http
+          {{- end }}
           resources:
             {{- toYaml .Values.resources | nindent 12 }}
       {{- with .Values.nodeSelector }}
