@@ -5,6 +5,16 @@
 config:
   backendURL: http://wishlist-backend.wishlist.svc.cluster.local:8000
 
+# Mutual TLS towards the backend. Enable it together with the backend and change
+# config.backendURL to https://wishlist-backend.wishlist.svc.cluster.local:8443
+tls:
+  enabled: false
+  # cert-manager ClusterIssuer
+  issuer: vault-wishlist-frontend
+  commonName: wishlist-frontend
+  duration: 24h
+  renewBefore: 8h
+
 replicaCount: 1
 
 image:
