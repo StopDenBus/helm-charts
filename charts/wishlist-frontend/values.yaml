@@ -3,12 +3,12 @@
 # Declare variables to be passed into your templates.
 
 config:
-  backendURL: http://wishlist-backend.wishlist.svc.cluster.local:8000
+  backendURL: https://wishlist-backend.wishlist.svc.cluster.local:8443
 
-# Mutual TLS towards the backend. Enable it together with the backend and change
-# config.backendURL to https://wishlist-backend.wishlist.svc.cluster.local:8443
+# Mutual TLS towards the backend. Keep it in sync with tls.enabled of the backend
+# (and use http://...:8000 as config.backendURL when it is disabled)
 tls:
-  enabled: false
+  enabled: true
   # cert-manager ClusterIssuer
   issuer: vault-wishlist-frontend
   commonName: wishlist-frontend
@@ -21,7 +21,7 @@ image:
   repository: docker.io/malefitz01/wishlist-frontend
   pullPolicy: IfNotPresent
   # Overrides the image tag whose default is the chart appVersion.
-  tag: "v0.0.10"
+  tag: "v0.1.0"
 
 imagePullSecrets: []
 nameOverride: ""
