@@ -3,6 +3,16 @@ entries:
   applications:
   - apiVersion: v2
     appVersion: 0.0.1
+    created: "2026-12-30T13:51:35.815575224Z"
+    description: A Helm chart for ArgoCD applications
+    digest: a8d056665ce1e4c1d2e67826e1f07a1f0dd7c5e041d42b1cca8bd51d2601ff8d
+    name: applications
+    type: application
+    urls:
+    - https://github.com/StopDenBus/helm-charts/releases/download/applications-0.0.152/applications-0.0.152.tgz
+    version: 0.0.152
+  - apiVersion: v2
+    appVersion: 0.0.1
     created: "2026-12-10T14:27:30.999246022Z"
     description: A Helm chart for ArgoCD applications
     digest: b2fafa85239182234aab674fc395477112d451c9a2ee8e67b2456725fbc684ce
@@ -4890,6 +4900,22 @@ entries:
     urls:
     - https://github.com/StopDenBus/helm-charts/releases/download/argocd-0.1.0/argocd-0.1.0.tgz
     version: 0.1.0
+  cert-manager:
+  - apiVersion: v2
+    appVersion: v1.21.4
+    created: "2026-12-30T13:51:36.012434961Z"
+    dependencies:
+    - alias: cert-manager
+      name: cert-manager
+      repository: https://charts.jetstack.io
+      version: v1.21.4
+    description: cert-manager with ClusterIssuers backed by the Vault PKI
+    digest: feb5e21abdfd8f983d4922def21b95a3f09acd2744581975202ae715a1120b17
+    name: cert-manager
+    type: application
+    urls:
+    - https://github.com/StopDenBus/helm-charts/releases/download/cert-manager-0.0.1/cert-manager-0.0.1.tgz
+    version: 0.0.1
   dex:
   - apiVersion: v2
     appVersion: 0.17.0
@@ -13712,6 +13738,15 @@ entries:
     version: 0.0.1
   namespaces:
   - apiVersion: v2
+    created: "2026-12-30T13:51:36.188168328Z"
+    description: This chart creates namespaces and secrets for it
+    digest: e38017d7423389a80d7ce76e955a49766af5a10e8a0b3ef6e73b56cfb469c494
+    name: namespaces
+    type: application
+    urls:
+    - https://github.com/StopDenBus/helm-charts/releases/download/namespaces-0.0.6/namespaces-0.0.6.tgz
+    version: 0.0.6
+  - apiVersion: v2
     created: "2026-10-25T11:41:12.823544419Z"
     description: This chart creates namespaces and secrets for it
     digest: ccb5edd5f9b91cbeafa133eddfc693632cf6550b573fa7c50b93085830903ab9
@@ -16017,4 +16052,4 @@ entries:
     urls:
     - https://github.com/StopDenBus/helm-charts/releases/download/wishlist-frontend-0.0.1/wishlist-frontend-0.0.1.tgz
     version: 0.0.1
-generated: "2026-12-30T13:50:43.742500931Z"
+generated: "2026-12-30T13:51:36.189652408Z"
