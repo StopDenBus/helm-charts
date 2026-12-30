@@ -39,6 +39,8 @@ cors:
     - Authorization
     - Content-Type
     - Accept
+    # sent by Swagger UI
+    - X-Requested-With
   maxAge: 3600
 
 dex:
