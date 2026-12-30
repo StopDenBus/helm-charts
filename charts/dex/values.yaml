@@ -86,6 +86,8 @@ dex:
         public: true
         redirectURIs:
           - https://wishlist-backend.apps.gusek.info/docs/oauth2-redirect
+          # device flow (curl), dex redirects to its own callback
+          - /dex/device/callback
       - id: vault
         secretEnv: vault-client-secret
         name: "Vault"
