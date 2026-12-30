@@ -3,6 +3,16 @@ entries:
   applications:
   - apiVersion: v2
     appVersion: 0.0.1
+    created: "2026-12-30T14:38:34.390139774Z"
+    description: A Helm chart for ArgoCD applications
+    digest: 640d21f068f8f9a8dd6c840c0d4cb7486ece7d4e00505833bce21a3c747c0145
+    name: applications
+    type: application
+    urls:
+    - https://github.com/StopDenBus/helm-charts/releases/download/applications-0.0.153/applications-0.0.153.tgz
+    version: 0.0.153
+  - apiVersion: v2
+    appVersion: 0.0.1
     created: "2026-12-30T13:51:35.815575224Z"
     description: A Helm chart for ArgoCD applications
     digest: a8d056665ce1e4c1d2e67826e1f07a1f0dd7c5e041d42b1cca8bd51d2601ff8d
@@ -14767,6 +14777,22 @@ entries:
     urls:
     - https://github.com/StopDenBus/helm-charts/releases/download/pypiserver-0.0.1/pypiserver-0.0.1.tgz
     version: 0.0.1
+  reloader:
+  - apiVersion: v2
+    appVersion: v1.4.25
+    created: "2026-12-30T14:38:34.583078709Z"
+    dependencies:
+    - alias: reloader
+      name: reloader
+      repository: https://stakater.github.io/stakater-charts
+      version: 2.2.21
+    description: Restarts workloads when their ConfigMaps or Secrets change
+    digest: 71ec4d3f8ccbb4a2f0e3d9f4a0df740e85d333efa055c71cba3263720f829d8e
+    name: reloader
+    type: application
+    urls:
+    - https://github.com/StopDenBus/helm-charts/releases/download/reloader-0.0.1/reloader-0.0.1.tgz
+    version: 0.0.1
   renovate:
   - apiVersion: v2
     appVersion: 0.0.1
@@ -15794,6 +15820,16 @@ entries:
   wishlist-backend:
   - apiVersion: v2
     appVersion: 0.0.1
+    created: "2026-12-30T14:38:34.779708881Z"
+    description: A Helm chart for Kubernetes
+    digest: 41b510cad081055ca67396f77c6d0d17263d265c9d5d85329d15d85746a61158
+    name: wishlist-backend
+    type: application
+    urls:
+    - https://github.com/StopDenBus/helm-charts/releases/download/wishlist-backend-0.0.22/wishlist-backend-0.0.22.tgz
+    version: 0.0.22
+  - apiVersion: v2
+    appVersion: 0.0.1
     created: "2026-12-28T21:36:54.021177019Z"
     description: A Helm chart for Kubernetes
     digest: b5b3bd29c994cf14934de0d383547a355f85156c7ec6fe3a5dc7599f4d7417e0
@@ -16005,6 +16041,16 @@ entries:
   wishlist-frontend:
   - apiVersion: v2
     appVersion: 1.16.0
+    created: "2026-12-30T14:38:34.973885335Z"
+    description: A Helm chart for Kubernetes
+    digest: ae7a6f7cf6d3d7a21e0e3849793a0a9a8a21ff02781d30a3f56adbd6b23d26ca
+    name: wishlist-frontend
+    type: application
+    urls:
+    - https://github.com/StopDenBus/helm-charts/releases/download/wishlist-frontend-0.0.9/wishlist-frontend-0.0.9.tgz
+    version: 0.0.9
+  - apiVersion: v2
+    appVersion: 1.16.0
     created: "2026-12-28T12:47:59.51381258Z"
     description: A Helm chart for Kubernetes
     digest: 03ad9a77a1a2135a62fe0e6a16b9a65540caf736d9087e3592cf4353d7d8d198
@@ -16083,4 +16129,4 @@ entries:
     urls:
     - https://github.com/StopDenBus/helm-charts/releases/download/wishlist-frontend-0.0.1/wishlist-frontend-0.0.1.tgz
     version: 0.0.1
-generated: "2026-12-30T14:01:30.686542303Z"
+generated: "2026-12-30T14:38:34.975998869Z"
