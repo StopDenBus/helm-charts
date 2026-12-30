@@ -106,7 +106,7 @@ spec:
               protocol: TCP
           livenessProbe:
             httpGet:
-              path: /readiness
+              path: /liveness
               port: health
           readinessProbe:
             httpGet:
@@ -119,7 +119,7 @@ spec:
               protocol: TCP
           livenessProbe:
             httpGet:
-              path: /readiness
+              path: /liveness
               port: http
           readinessProbe:
             httpGet:
