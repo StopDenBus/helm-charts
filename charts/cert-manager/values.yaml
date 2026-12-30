@@ -1,0 +1,19 @@
+cert-manager:
+  fullnameOverride: cert-manager
+  crds:
+    enabled: true
+    keep: true
+
+vault:
+  server: https://vault.gusek.info
+  # Path of the Kubernetes auth backend in Vault
+  mountPath: /v1/auth/kubernetes
+  # Vault role bound to the serviceAccount below (see infrastructure_terraform)
+  role: cert-manager
+  # ServiceAccount (in the cert-manager namespace) whose token is used to log in to Vault
+  serviceAccount: vault-issuer
+
+# ClusterIssuer name -> Vault PKI sign path
+clusterIssuers:
+  vault-wishlist-frontend: pki_wishlist/sign/wishlist-frontend
+  vault-wishlist-backend: pki_wishlist/sign/wishlist-backend
