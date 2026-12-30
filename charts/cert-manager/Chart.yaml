@@ -2,10 +2,10 @@ apiVersion: v2
 name: cert-manager
 description: cert-manager with ClusterIssuers backed by the Vault PKI
 type: application
-version: 0.0.1
+version: 0.0.2
 appVersion: "v1.21.4"
 dependencies:
   - name: cert-manager
-    version: v1.21.4
+    version: v1.22.0
     repository: https://charts.jetstack.io
     alias: cert-manager
