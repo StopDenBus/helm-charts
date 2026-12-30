@@ -4929,6 +4929,21 @@ entries:
   cert-manager:
   - apiVersion: v2
     appVersion: v1.21.4
+    created: "2026-12-30T15:55:35.980757104Z"
+    dependencies:
+    - alias: cert-manager
+      name: cert-manager
+      repository: https://charts.jetstack.io
+      version: v1.22.0
+    description: cert-manager with ClusterIssuers backed by the Vault PKI
+    digest: d3694c97267f285395f3269e49665caca59b1d157e3fab3375697ebbd49dad30
+    name: cert-manager
+    type: application
+    urls:
+    - https://github.com/StopDenBus/helm-charts/releases/download/cert-manager-0.0.3/cert-manager-0.0.3.tgz
+    version: 0.0.3
+  - apiVersion: v2
+    appVersion: v1.21.4
     created: "2026-12-30T13:52:42.801622194Z"
     dependencies:
     - alias: cert-manager
@@ -4958,6 +4973,27 @@ entries:
     - https://github.com/StopDenBus/helm-charts/releases/download/cert-manager-0.0.1/cert-manager-0.0.1.tgz
     version: 0.0.1
   dex:
+  - apiVersion: v2
+    appVersion: 0.17.0
+    created: "2026-12-30T15:55:36.205178911Z"
+    dependencies:
+    - alias: dex
+      name: dex
+      repository: https://charts.dexidp.io
+      version: 0.26.0
+    - name: common
+      repository: oci://registry-1.docker.io/bitnamicharts
+      tags:
+      - bitnami-common
+      version: 2.x.x
+    description: OpenID Connect (OIDC) identity and OAuth 2.0 provider with pluggable
+      connectors.
+    digest: f32e499a7e675d2b65d7a0efd17118ef1e73ecfe33c32239edf4f2f9794916d6
+    name: dex
+    type: application
+    urls:
+    - https://github.com/StopDenBus/helm-charts/releases/download/dex-0.0.38/dex-0.0.38.tgz
+    version: 0.0.38
   - apiVersion: v2
     appVersion: 0.17.0
     created: "2026-11-21T13:24:07.295185818Z"
@@ -15820,6 +15856,16 @@ entries:
   wishlist-backend:
   - apiVersion: v2
     appVersion: 0.0.1
+    created: "2026-12-30T15:55:36.377332399Z"
+    description: A Helm chart for Kubernetes
+    digest: b268d6d5d16e8228d1c53f9eb3f35c4f8be7318f8a6da82b398a80e81b19b184
+    name: wishlist-backend
+    type: application
+    urls:
+    - https://github.com/StopDenBus/helm-charts/releases/download/wishlist-backend-0.0.24/wishlist-backend-0.0.24.tgz
+    version: 0.0.24
+  - apiVersion: v2
+    appVersion: 0.0.1
     created: "2026-12-30T15:00:14.866746158Z"
     description: A Helm chart for Kubernetes
     digest: f2f8f4149f82835f29ac68104883eea9f9361aa4abdc62bd69b2e20a560dc912
@@ -16149,4 +16195,4 @@ entries:
     urls:
     - https://github.com/StopDenBus/helm-charts/releases/download/wishlist-frontend-0.0.1/wishlist-frontend-0.0.1.tgz
     version: 0.0.1
-generated: "2026-12-30T15:00:15.142763296Z"
+generated: "2026-12-30T15:55:36.379069369Z"
