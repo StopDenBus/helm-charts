@@ -4975,6 +4975,27 @@ entries:
   dex:
   - apiVersion: v2
     appVersion: 0.17.0
+    created: "2026-12-30T16:51:17.061931007Z"
+    dependencies:
+    - alias: dex
+      name: dex
+      repository: https://charts.dexidp.io
+      version: 0.26.0
+    - name: common
+      repository: oci://registry-1.docker.io/bitnamicharts
+      tags:
+      - bitnami-common
+      version: 2.x.x
+    description: OpenID Connect (OIDC) identity and OAuth 2.0 provider with pluggable
+      connectors.
+    digest: f16f83b71b74445dcbfc9390fbc4191cbdad4d442fce7ea78a2a75b9e7d8e0e7
+    name: dex
+    type: application
+    urls:
+    - https://github.com/StopDenBus/helm-charts/releases/download/dex-0.0.41/dex-0.0.41.tgz
+    version: 0.0.41
+  - apiVersion: v2
+    appVersion: 0.17.0
     created: "2026-12-30T16:29:23.994435074Z"
     dependencies:
     - alias: dex
@@ -16247,4 +16268,4 @@ entries:
     urls:
     - https://github.com/StopDenBus/helm-charts/releases/download/wishlist-frontend-0.0.1/wishlist-frontend-0.0.1.tgz
     version: 0.0.1
-generated: "2026-12-30T16:29:23.995595462Z"
+generated: "2026-12-30T16:51:17.063731871Z"
