@@ -1504,6 +1504,22 @@ entries:
   argocd:
   - apiVersion: v2
     appVersion: 6.0.4
+    created: "2026-12-31T02:01:09.009737961Z"
+    dependencies:
+    - alias: argocd
+      name: argo-cd
+      repository: https://argoproj.github.io/argo-helm
+      version: 10.21.2
+    description: A Helm chart for ArgoCD, a declarative, GitOps continuous delivery
+      tool for Kubernetes.
+    digest: 362717a469a38afb606ba5d01b7ad3dd72e20652ef7d5612c4f49dc596775f00
+    name: argocd
+    type: application
+    urls:
+    - https://github.com/StopDenBus/helm-charts/releases/download/argocd-0.1.217/argocd-0.1.217.tgz
+    version: 0.1.217
+  - apiVersion: v2
+    appVersion: 6.0.4
     created: "2026-12-30T14:01:30.685316353Z"
     dependencies:
     - alias: argocd
@@ -16278,4 +16294,4 @@ entries:
     urls:
     - https://github.com/StopDenBus/helm-charts/releases/download/wishlist-frontend-0.0.1/wishlist-frontend-0.0.1.tgz
     version: 0.0.1
-generated: "2026-12-30T17:17:54.261938208Z"
+generated: "2026-12-31T02:01:09.010593794Z"
