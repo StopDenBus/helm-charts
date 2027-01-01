@@ -12249,6 +12249,23 @@ entries:
   mariadb:
   - apiVersion: v2
     appVersion: 11.2.2
+    created: "2027-01-01T00:33:42.538201646Z"
+    dependencies:
+    - alias: mariadb
+      name: mariadb
+      repository: https://charts.bitnami.com/bitnami
+      version: 28.1.12
+    description: MariaDB is an open source, community-developed SQL database server
+      that is widely in use around the world due to its enterprise features, flexibility,
+      and collaboration with leading tech firms.
+    digest: a773ad919d5b9310e160b376f6532f881a771ed0c03cea29ab7314e1bd3b0eef
+    name: mariadb
+    type: application
+    urls:
+    - https://github.com/StopDenBus/helm-charts/releases/download/mariadb-0.0.64/mariadb-0.0.64.tgz
+    version: 0.0.64
+  - apiVersion: v2
+    appVersion: 11.2.2
     created: "2026-11-29T18:47:42.084796029Z"
     dependencies:
     - alias: mariadb
@@ -16313,4 +16330,4 @@ entries:
     urls:
     - https://github.com/StopDenBus/helm-charts/releases/download/wishlist-frontend-0.0.1/wishlist-frontend-0.0.1.tgz
     version: 0.0.1
-generated: "2026-12-31T20:55:29.783195905Z"
+generated: "2027-01-01T00:33:42.539920448Z"
